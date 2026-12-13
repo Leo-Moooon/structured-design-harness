@@ -1,0 +1,120 @@
+[project]
+name = "structured-design-harness"
+version = "0.1.0"
+description = "Design system as data: a deterministic harness that lets agents generate, validate and render event pages"
+readme = "README.md"
+requires-python = "~=3.13"
+dependencies = [
+    "click",
+    "msgspec",
+    "loguru",
+    "poethepoet",
+    "fastapi (>=0.168.0,<0.169.0)",
+    "uvicorn (>=0.56.0,<0.57.0)",
+    "httpx (>=0.29.0,<0.30.0)",
+    "mcp (>=2.3.0,<3.0.0)",
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+
+[project.scripts]
+sdh = 'src.__main__:cmd'
+
+
+[tool.poetry]
+packages = [
+    { include = "src", to = "structured-design-harness" }
+]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "*"
+ruff = "*"
+mypy = "*"
+pylint = "*"
+pytest-cov = "*"
+
+[tool.poe.tasks]
+    [tool.poe.tasks.format]
+    help = "Run Ruff format"
+    cmd  = "ruff format ."
+
+    [tool.poe.tasks.format-check]
+    help = "Run Ruff formatter without editing"
+    cmd  = "ruff format --check ."
+
+    [tool.poe.tasks.type-mypy]
+    help = "Run the type checker"
+    cmd  = "mypy src --ignore-missing-imports"
+
+    [tool.poe.tasks.lint-ruff]
+    help = "Run ruff-linter"
+    cmd  = "ruff check ./src --select I --fix"
+
+    [tool.poe.tasks.lint-pylint]
+    help = "Run pylint"
+    cmd  = "pylint ./src"
+
+    [tool.poe.tasks.lint]
+    help = "Run the linters"
+    sequence = ["lint-ruff", "lint-pylint"]
+
+    [tool.poe.tasks.test]
+    help = "Run unit and feature tests"
+    cmd  = "pytest --cov=src tests/ --ignore=tests/e2e"
+
+    [tool.poe.tasks.check]
+    help     = "Run all checks on the code base"
+    sequence = ["format-check", "lint", "type-mypy", "test"]
+
+    [tool.poe.tasks.clean]
+    help = "Remove generated files"
+    cmd  = """
+        rm -rf .coverage
+            .mypy_cache
+            .pytest_cache
+            .ruff_cache
+            ./**/__pycache__
+    """
+
+[tool.coverage.run]
+branch = true
+omit = [
+    "*/__main__.py",
+]
+relative_files = true
+
+[tool.coverage.report]
+exclude_lines = [
+  "pragma: no cover",
+  "if __name__ == .__main__.:",
+  "class .*\\bProtocol\\):",
+  "@(abc\\.)?abstractmethod"
+]
+fail_under = 75
+show_missing = true
+
+[tool.mypy]
+strict = true
+incremental = false
+
+[tool.pylint.messages_control]
+disable = [
+    "missing-module-docstring",
+    "missing-class-docstring",
+    "missing-function-docstring",
+    "too-few-public-methods",
+]
+
+[tool.pylint.format]
+max-line-length = 120
+
+[tool.pylint.design]
+max-args = 6
+max-positional-arguments = 6
+max-locals = 25
+max-returns = 10
+max-branches = 20

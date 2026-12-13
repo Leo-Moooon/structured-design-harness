@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.coverage
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+out/
+refs/
+HANDOFF.md
+var/
+examples/.sessions/
+docs/internal/
