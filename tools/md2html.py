@@ -47,6 +47,7 @@ hr{border:0;border-top:1px dashed var(--line);margin:20px 0}
   .review,.banner{display:none}
   h2{break-after:avoid}
   tr,figure,.mermaid,blockquote{break-inside:avoid}
+  pre.code{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.35}
 }
 """
 
