@@ -1,0 +1,119 @@
+[
+  {
+    "duration_api_ms": 47116,
+    "stop_reason": "end_turn",
+    "session_id": "e5f426e8-7988-4949-8c66-b613ee76713c",
+    "total_cost_usd": 0.3364688999999999,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 1865,
+      "cache_read_input_tokens": 68155,
+      "output_tokens": 1091,
+      "output_tokens_details": {
+        "thinking_tokens": 212
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1865,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 338,
+          "cache_read_input_tokens": 23579,
+          "cache_creation_input_tokens": 208,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 208
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 26,
+        "outputTokens": 5460,
+        "thinkingTokens": 509,
+        "cacheReadInputTokens": 182957,
+        "cacheCreationInputTokens": 23787,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 23787,
+        "webSearchRequests": 0,
+        "costUSD": 0.3361914,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      },
+      "claude-haiku-5-5": {
+        "inputTokens": 1335,
+        "outputTokens": 288,
+        "thinkingTokens": 264,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.0002775,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 3,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "에어팟 1명 경품을 추가했어요. 검사에서 걸린 항목은 없고, 다른 부분은 그대로 두었어요.\n\n- **경품 카드:** 커피 쿠폰 다음, 참여 버튼 앞에 에어팟 카드(1명)를 넣었어요.\n- **유의사항:** 「에어팟은 1/31까지 순차 발송합니다.」 한 줄을 더했어요.\n\n에어팟 당첨 조건은 말씀이 없어서 비워 두었어요. 그래서 카드에는 조건이 표시되지 않아요. 예를 들어 '10개 이상 추천' 같은 조건이 있다면 알려 주세요. 발송 기한도 다른 경품과 같은 1/31로 넣었으니, 다르면 말씀해 주세요.\n\n미리보기: examples/.sessions/3f0a17980b4a/preview.html",
+    "ttft_ms": 2867,
+    "type": "result",
+    "duration_ms": 9982,
+    "uuid": "b18f659d-da24-495e-8416-dd997be32d63",
+    "ttft_stream_ms": 762,
+    "time_to_request_ms": 173,
+    "first_content_frame_ms": 762,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-23T04:03:02.177Z",
+    "wall_seconds": 11.6,
+    "cost_usd": 0.050403
+  }
+]

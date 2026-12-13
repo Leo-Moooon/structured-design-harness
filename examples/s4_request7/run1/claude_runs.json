@@ -1,0 +1,119 @@
+[
+  {
+    "duration_api_ms": 89411,
+    "stop_reason": "end_turn",
+    "session_id": "57f1c46a-6ce4-4e9b-9c06-f2077a1b75d1",
+    "total_cost_usd": 0.44723530000000006,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 1476,
+      "cache_read_input_tokens": 52982,
+      "output_tokens": 1371,
+      "output_tokens_details": {
+        "thinking_tokens": 320
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1476,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1010,
+          "cache_read_input_tokens": 26730,
+          "cache_creation_input_tokens": 998,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 998
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 1335,
+        "outputTokens": 240,
+        "thinkingTokens": 216,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.00025350000000000004,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000
+      },
+      "claude-opus-5-5": {
+        "inputTokens": 34,
+        "outputTokens": 8565,
+        "thinkingTokens": 1233,
+        "cacheReadInputTokens": 268609,
+        "cacheCreationInputTokens": 27728,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 27728,
+        "webSearchRequests": 0,
+        "costUSD": 0.4469818000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "세 가지 모두 규칙에 걸려서 적용되지 않았고, 페이지는 바뀌지 않았습니다. 대신 할 수 있는 방법을 정리했습니다.\n\n**1. 배경을 빨간색으로**\n- 빨간색은 디자인 토큰에 없어서 쓸 수 없습니다.\n- 쓸 수 있는 배경색은 `accent`, `gold`, `ink`, `section_beige`, `section_bluegray`, `section_navy`, `section_darknavy`, `surface`, `surface_subtle`입니다.\n- 눈에 띄게 하려면 강조색인 **`accent`**를 추천합니다. 이벤트 섹션 배경을 지금의 베이지에서 `accent`로 바꾸는 안입니다. 다만 `accent`가 실제로 빨간 계열인지는 이 도구에서 확인되지 않습니다.\n- 진한 배경으로 대비를 주고 싶다면 `section_navy`나 `ink`도 됩니다.\n\n**2. 버튼을 빨간색으로**\n- 버튼은 색을 따로 정할 수 없고, `solid`(채움)와 `inverse`(반전) 두 스타일만 있습니다.\n- 배경을 바꾸면 그에 맞춰 버튼 스타일을 고르는 정도까지 가능합니다.\n\n**3. 유의사항 빼기**\n- 경품이 있는 페이지라 유의사항은 지울 수 없습니다. 대신 줄이거나 접을 수는 있습니다.\n- 경품마다 한 줄씩은 꼭 있어야 하니, 지금 6줄에서 아래 4줄로 줄이는 안을 드립니다.\n  - 당첨자는 {발표일}에 개별 안내합니다.\n  - 케이크 쿠폰은 5개 이상 추천한 참여자 중 5명에게 드립니다.\n  - 커피 쿠폰은 1개 이상 추천한 참여자 중 15명에게 드립니다.\n  - 에어팟은 1명에게 드립니다.\n- 빠지는 줄은 '1/31까지 발송'과 '부정 참여 시 당첨 취소'입니다. 발송일은 이벤트 안내 항목에 이미 있습니다.\n\n이대로 진행할까요? 배경을 `accent`와 다른 색 중 어느 것으로 할지, 유의사항을 위 4줄로 줄일지 알려 주세요.",
+    "ttft_ms": 4054,
+    "type": "result",
+    "duration_ms": 15932,
+    "uuid": "2caec91e-f8d8-47a2-9383-d11e62ea7da7",
+    "ttft_stream_ms": 1866,
+    "time_to_request_ms": 163,
+    "first_content_frame_ms": 1867,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-23T04:03:02.177Z",
+    "wall_seconds": 17.5,
+    "cost_usd": 0.049848
+  }
+]
