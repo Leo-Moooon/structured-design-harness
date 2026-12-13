@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pytest
@@ -52,3 +53,52 @@ def test_refused_approval_is_reported(
     result = CliRunner().invoke(cli.cmd, ["approve", sid])
 
     assert result.exit_code != 0 and "승인할 디자인 파일이 없습니다" in result.output
+
+
+def _recorded(root: Path) -> str:
+    h = harness(root)
+    sid = h.start_session(GOLDEN["request"]).session_id
+    h.validate_brief(sid, GOLDEN["brief"])
+    h.validate_page(sid, GOLDEN["page"])
+    return sid
+
+
+def test_replay_reproduces_a_session_by_id_or_folder(tmp_path: Path) -> None:
+    root = tmp_path / "sessions"
+    sid = _recorded(root)
+    runner = CliRunner()
+
+    by_id = runner.invoke(cli.cmd, ["--data-dir", str(root), "replay", sid])
+    by_folder = runner.invoke(cli.cmd, ["replay", str(root / sid)])
+
+    assert by_id.exit_code == 0 and "재현됐습니다" in by_id.output
+    assert by_folder.exit_code == 0 and "재현됐습니다" in by_folder.output
+
+
+def test_replay_fails_when_a_recorded_verdict_no_longer_holds(tmp_path: Path) -> None:
+    root = tmp_path / "sessions"
+    sid = _recorded(root)
+    path = root / sid / "trace.jsonl"
+    records = [
+        json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()
+    ]
+    target = next(
+        r for r in records if isinstance(r["output"], dict) and "ok" in r["output"]
+    )
+    target["output"]["ok"] = not target["output"]["ok"]
+    path.write_text(
+        "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records),
+        encoding="utf-8",
+    )
+
+    result = CliRunner().invoke(cli.cmd, ["--data-dir", str(root), "replay", sid])
+
+    assert result.exit_code == 1 and "재현되지 않았습니다" in result.output
+
+
+def test_replay_reports_an_unknown_session(tmp_path: Path) -> None:
+    result = CliRunner().invoke(
+        cli.cmd, ["--data-dir", str(tmp_path), "replay", "nope"]
+    )
+
+    assert result.exit_code != 0 and "추적 로그가 없습니다" in result.output
