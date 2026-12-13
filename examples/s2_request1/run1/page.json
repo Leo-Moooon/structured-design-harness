@@ -1,0 +1,114 @@
+{
+  "event_type": "ranking_with_participation",
+  "hero": {
+    "eyebrow": "연말 결산",
+    "image": "hero/placeholder.png",
+    "subtitle": "{{book_query.freeze_date}} 기준 TOP 10",
+    "title": "올해 가장 많이 완독한 소설"
+  },
+  "sections": [
+    {
+      "background": "surface",
+      "blocks": [
+        {
+          "blurb": "올해 가장 많은 독자가 끝까지 읽은 소설이에요.",
+          "emphasis": "strong",
+          "rank": 1,
+          "type": "rank_feature"
+        },
+        {
+          "columns": 3,
+          "first_rank": 2,
+          "last_rank": 10,
+          "type": "rank_grid"
+        }
+      ],
+      "heading": {
+        "align": "center",
+        "eyebrow": null,
+        "subtitle": null,
+        "title": "완독 TOP 10"
+      },
+      "role": "ranking"
+    },
+    {
+      "background": "section_beige",
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "참여 기간",
+              "value": {
+                "$brief": "period"
+              }
+            },
+            {
+              "label": "당첨자 발표",
+              "value": {
+                "$brief": "announce_date"
+              }
+            }
+          ],
+          "type": "info_list"
+        },
+        {
+          "image": null,
+          "prize": {
+            "$brief": "prizes[0]"
+          },
+          "type": "prize_card"
+        },
+        {
+          "action": "join_event",
+          "label": "댓글 남기기",
+          "target": null,
+          "type": "button",
+          "variant": "solid"
+        }
+      ],
+      "heading": {
+        "align": "center",
+        "eyebrow": "이벤트",
+        "subtitle": null,
+        "title": "댓글 남기고 커피 쿠폰 받아 가세요"
+      },
+      "role": "event"
+    },
+    {
+      "background": "surface_subtle",
+      "blocks": [
+        {
+          "groups": [
+            {
+              "lines": [
+                "당첨자는 {{announce_date}}에 개별 안내합니다.",
+                "{{prizes[0].name}}은 당첨 안내 후 순차 지급합니다.",
+                "부정 참여가 확인되면 당첨이 취소될 수 있습니다."
+              ],
+              "title": "유의사항"
+            }
+          ],
+          "type": "notice"
+        }
+      ],
+      "heading": null,
+      "role": "notice"
+    },
+    {
+      "background": "surface",
+      "blocks": [
+        {
+          "action": "link",
+          "eyebrow": "2026 연말결산",
+          "gradient": "teal_mint",
+          "target": "/events/year-end",
+          "title": "올해의 독서 결산 보러 가기",
+          "type": "link_banner"
+        }
+      ],
+      "heading": null,
+      "role": "banner"
+    }
+  ],
+  "title": "올해 가장 많이 완독한 소설 TOP 10"
+}

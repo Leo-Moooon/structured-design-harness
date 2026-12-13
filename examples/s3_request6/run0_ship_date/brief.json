@@ -1,0 +1,103 @@
+{
+  "announce_date": "2026-12-29",
+  "book_query": {
+    "freeze": "at_date",
+    "freeze_date": "2026-12-20",
+    "genre": null,
+    "limit": 100,
+    "metric": "recommendations",
+    "source": "serial_ranking",
+    "year": null
+  },
+  "event_type": "ranking_with_participation",
+  "evidence": {
+    "announce_date": {
+      "quote": "발표 12/29",
+      "turn": 0
+    },
+    "book_query.freeze": {
+      "quote": "12/20 마감 시점 순위로 고정",
+      "turn": 1
+    },
+    "book_query.freeze_date": {
+      "quote": "12/20 마감 시점",
+      "turn": 1
+    },
+    "book_query.limit": {
+      "quote": "TOP 100",
+      "turn": 0
+    },
+    "book_query.metric": {
+      "quote": "추천 수 기준",
+      "turn": 1
+    },
+    "book_query.source": {
+      "quote": "연재 작품",
+      "turn": 0
+    },
+    "period": {
+      "quote": "참여 11/23~12/20",
+      "turn": 0
+    },
+    "prizes[0].condition": {
+      "quote": "5개 이상 추천",
+      "turn": 0
+    },
+    "prizes[0].name": {
+      "quote": "케이크 쿠폰",
+      "turn": 0
+    },
+    "prizes[0].winners": {
+      "quote": "케이크 쿠폰 5명",
+      "turn": 0
+    },
+    "prizes[1].condition": {
+      "quote": "1개 이상",
+      "turn": 0
+    },
+    "prizes[1].name": {
+      "quote": "커피 쿠폰",
+      "turn": 0
+    },
+    "prizes[1].winners": {
+      "quote": "커피 쿠폰 15명",
+      "turn": 0
+    },
+    "prizes[2].name": {
+      "quote": "에어팟",
+      "turn": 2
+    },
+    "prizes[2].winners": {
+      "quote": "에어팟 1명",
+      "turn": 2
+    },
+    "ship_date": {
+      "quote": "발송 1/31까지",
+      "turn": 0
+    }
+  },
+  "inferred": [],
+  "period": {
+    "end": "2026-12-20",
+    "start": "2026-11-23"
+  },
+  "prizes": [
+    {
+      "condition": "5개 이상 추천",
+      "name": "케이크 쿠폰",
+      "winners": 5
+    },
+    {
+      "condition": "1개 이상",
+      "name": "커피 쿠폰",
+      "winners": 15
+    },
+    {
+      "condition": null,
+      "name": "에어팟",
+      "winners": 1
+    }
+  ],
+  "ship_date": "2027-01-31",
+  "title": "연재 작품 TOP 100"
+}

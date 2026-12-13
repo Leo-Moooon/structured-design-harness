@@ -74,3 +74,37 @@ poetry run python tools/run_demo.py all --runs 5         # 위 셋을 차례로
 poetry run python tools/summarize_demo.py                # examples/summary.md
 poetry run python tools/replay_session.py examples/*/run*   # 추적 로그를 다시 돌려 판정이 같은지 확인. 기록 뒤 규칙이 바뀌었으면 그 사실과 함께 판정만 비교
 ```
+
+### 메시지 기록 훅으로 돌리기
+
+실제 구성처럼 Claude Code의 UserPromptSubmit 훅이 원문을 먼저 기록하게 하려면 아래처럼 설정하시면 됩니다.
+
+- 훅: `tools/hooks/record_message.py`를 훅으로 연결(`examples/hook_e2e/settings.example.json`). 설정 파일의 `<레포>`는 이 레포의 절대 경로로 변경
+- 스킬: 슬래시 명령용 스킬 `tools/hooks/skills/event-page/`를 작업 폴더의 `.claude/skills/`에 복사
+
+```bash
+poetry run sdh serve
+claude -p "/event-page <요청>" --settings examples/hook_e2e/settings.example.json --mcp-config <sdh MCP 설정> --allowedTools mcp__sdh
+claude -p "승인" --resume <대화 ID> --settings examples/hook_e2e/settings.example.json --mcp-config <sdh MCP 설정> --allowedTools mcp__sdh
+```
+
+- 기록 범위: `/event-page <요청>`으로 시작한 대화만 기록. 명령 없이 시작한 대화는 건드리지 않음
+- 세션: 명령 뒤 요청으로 세션을 열고(원문 0번 턴), 이후 메시지를 턴으로 기록. 메시지가 "승인" 하나면 승인 호출
+- 원문 수신: 훅은 슬래시 명령을 펼치기 전 원문을 받음(명령 파일과 스킬 모두 확인)
+- 전달: 세션 ID와 턴 번호를 에이전트 문맥으로 넘김. 기록에 실패하면 메시지를 에이전트에 넘기지 않음
+- 상태 파일: 클라이언트 대화 ID와 세션 ID의 짝은 `SDH_HOOK_STATE`(기본 `~/.sdh/hook_sessions.json`)에 저장
+- 기록: 요청 1을 세 턴 돌린 결과가 `examples/hook_e2e/`에 있음(0.34달러)
+
+### 회차별 산출물
+
+회차마다 `examples/<시나리오>/<회차>/`에 아래 파일이 남습니다.
+
+| 파일 | 내용 |
+|---|---|
+| `transcript.md` | 요청자 메시지와 에이전트 답 |
+| `brief.json` | 확정된 요청서. 사실 값마다 원문 근거 구간 포함 |
+| `page.json` | 디자인 파일 |
+| `preview.html` | HTML 미리보기(기준 화면) |
+| `trace.jsonl` | 도구 호출 추적 로그 |
+| `checkpoints/` | 세션 상태 버전별 체크포인트. 그때 조회한 도서 목록(데이터 스냅숏) 포함. 재실행은 이 스냅숏으로 돎 |
+| `claude_runs.json` | 에이전트 세션의 턴 수, 토큰, 비용, 시간. `cost_usd`는 그 턴의 비용(누적값의 증가분) |

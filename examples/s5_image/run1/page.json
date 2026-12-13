@@ -1,0 +1,105 @@
+{
+  "event_type": "ranking_with_participation",
+  "hero": {
+    "eyebrow": "{{book_query.freeze_date}} 기준",
+    "image": "hero/placeholder.png",
+    "subtitle": "독자가 뽑은 올해의 연재 작품을 만나 보세요",
+    "title": "연재 작품 추천 TOP 100"
+  },
+  "sections": [
+    {
+      "background": "surface",
+      "blocks": [
+        {
+          "blurb": "올해 가장 많이 추천받은 작품",
+          "emphasis": "strong",
+          "rank": 1,
+          "type": "rank_feature"
+        },
+        {
+          "columns": 3,
+          "first_rank": 2,
+          "last_rank": 10,
+          "type": "rank_grid"
+        },
+        {
+          "first_rank": 11,
+          "last_rank": 100,
+          "layout": "collapse",
+          "type": "rank_list"
+        }
+      ],
+      "heading": {
+        "align": "center",
+        "eyebrow": null,
+        "subtitle": null,
+        "title": "추천 TOP 100"
+      },
+      "role": "ranking"
+    },
+    {
+      "background": "section_beige",
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "참여 기간",
+              "value": {
+                "$brief": "period"
+              }
+            },
+            {
+              "label": "당첨자 발표",
+              "value": {
+                "$brief": "announce_date"
+              }
+            }
+          ],
+          "type": "info_list"
+        },
+        {
+          "image": null,
+          "prize": {
+            "$brief": "prizes[0]"
+          },
+          "type": "prize_card"
+        },
+        {
+          "action": "join_event",
+          "label": "지금 추천하기",
+          "target": null,
+          "type": "button",
+          "variant": "solid"
+        }
+      ],
+      "heading": {
+        "align": "center",
+        "eyebrow": "스페셜 이벤트",
+        "subtitle": null,
+        "title": "추천하고 경품 받기"
+      },
+      "role": "event"
+    },
+    {
+      "background": "surface_subtle",
+      "blocks": [
+        {
+          "groups": [
+            {
+              "lines": [
+                "당첨자는 {{announce_date}}에 개별 안내합니다.",
+                "{{prizes[0].name}}은 당첨 안내 후 순차 지급합니다.",
+                "부정 참여가 확인되면 당첨이 취소될 수 있습니다."
+              ],
+              "title": "유의사항"
+            }
+          ],
+          "type": "notice"
+        }
+      ],
+      "heading": null,
+      "role": "notice"
+    }
+  ],
+  "title": "연재 작품 추천 TOP 100"
+}

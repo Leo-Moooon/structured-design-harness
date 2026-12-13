@@ -1,0 +1,120 @@
+{
+  "event_type": "ranking_with_participation",
+  "hero": {
+    "eyebrow": "스페셜 이벤트",
+    "image": "hero/placeholder.png",
+    "subtitle": "{{book_query.freeze_date}} 기준 추천 수 TOP 100",
+    "title": "추천이 가장 많은 연재 작품 TOP 100"
+  },
+  "sections": [
+    {
+      "background": "surface",
+      "blocks": [
+        {
+          "blurb": "독자들이 가장 많이 추천한 연재 작품이에요.",
+          "emphasis": "strong",
+          "rank": 1,
+          "type": "rank_feature"
+        },
+        {
+          "columns": 3,
+          "first_rank": 2,
+          "last_rank": 10,
+          "type": "rank_grid"
+        },
+        {
+          "first_rank": 11,
+          "last_rank": 100,
+          "layout": "collapse",
+          "type": "rank_list"
+        }
+      ],
+      "heading": {
+        "align": "center",
+        "eyebrow": null,
+        "subtitle": null,
+        "title": "연재 작품 추천 TOP 100"
+      },
+      "role": "ranking"
+    },
+    {
+      "background": "section_beige",
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "참여 기간",
+              "value": {
+                "$brief": "period"
+              }
+            },
+            {
+              "label": "당첨자 발표",
+              "value": {
+                "$brief": "announce_date"
+              }
+            },
+            {
+              "label": "경품 발송",
+              "value": {
+                "$brief": "ship_date"
+              }
+            }
+          ],
+          "type": "info_list"
+        },
+        {
+          "image": null,
+          "prize": {
+            "$brief": "prizes[0]"
+          },
+          "type": "prize_card"
+        },
+        {
+          "image": null,
+          "prize": {
+            "$brief": "prizes[1]"
+          },
+          "type": "prize_card"
+        },
+        {
+          "action": "join_event",
+          "label": "작품 추천하러 가기",
+          "target": null,
+          "type": "button",
+          "variant": "solid"
+        }
+      ],
+      "heading": {
+        "align": "center",
+        "eyebrow": "스페셜 이벤트",
+        "subtitle": null,
+        "title": "좋아하는 작품을 추천하고 쿠폰 받아 가세요"
+      },
+      "role": "event"
+    },
+    {
+      "background": "surface_subtle",
+      "blocks": [
+        {
+          "groups": [
+            {
+              "lines": [
+                "당첨자는 {{announce_date}}에 개별 안내합니다.",
+                "{{prizes[0].name}}은 {{ship_date}}까지 순차 발송합니다.",
+                "{{prizes[1].name}}은 {{ship_date}}까지 순차 발송합니다.",
+                "순위는 {{book_query.freeze_date}} 기준 추천 수로 고정됩니다.",
+                "부정 참여가 확인되면 당첨이 취소될 수 있습니다."
+              ],
+              "title": "유의사항"
+            }
+          ],
+          "type": "notice"
+        }
+      ],
+      "heading": null,
+      "role": "notice"
+    }
+  ],
+  "title": "연재 작품 TOP 100"
+}

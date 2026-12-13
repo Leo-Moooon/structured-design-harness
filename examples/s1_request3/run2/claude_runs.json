@@ -1,0 +1,239 @@
+[
+  {
+    "duration_api_ms": 14165,
+    "stop_reason": "end_turn",
+    "session_id": "06c255ad-e4f5-445d-b420-19c12cfb7639",
+    "total_cost_usd": 0.1640238,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 15727,
+      "cache_read_input_tokens": 28393,
+      "output_tokens": 1618,
+      "output_tokens_details": {
+        "thinking_tokens": 310
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 15727,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 545,
+          "cache_read_input_tokens": 17237,
+          "cache_creation_input_tokens": 1270,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1270
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 1332,
+        "outputTokens": 24,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.0001452,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      },
+      "claude-opus-5-5": {
+        "inputTokens": 6,
+        "outputTokens": 1618,
+        "cacheReadInputTokens": 28393,
+        "cacheCreationInputTokens": 15727,
+        "webSearchRequests": 0,
+        "costUSD": 0.1638786,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 310,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 15727,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 5,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "브리프 초안은 저장했지만, 페이지를 만들기 전에 두 가지를 정해 주셔야 해요.\n\n1. **순위 기준**은 완독 수, 열람 수, 추천 수 중 무엇으로 할까요?\n   (이벤트 조건에 '추천'이 나오지만, 그게 순위 기준인지는 알 수 없어서 여쭤봐요.)\n2. **순위 갱신**은 어떻게 할까요? 특정 날짜 값으로 고정한다면 그 날짜도 알려 주세요. 아니면 실시간으로 바뀌게 할까요?\n\n메시지에 적어 주신 내용은 이렇게 반영했어요. 연도가 없어서 참여 기간은 올해, 발송일은 내년으로 넣었어요.\n- 연재 작품 TOP 100: 1위는 크게, 2~10위는 그리드, 11~100위는 접기\n- 참여 기간 2026-11-23 ~ 2026-12-20 / 당첨자 발표 2026-12-29 / 경품 발송 2027-01-31까지\n- 경품: 5개 이상 추천하면 케이크 쿠폰 5명, 1개 이상 추천하면 커피 쿠폰 15명\n\n답을 주시면 이어서 페이지를 만들게요.",
+    "ttft_ms": 1079,
+    "type": "result",
+    "duration_ms": 13885,
+    "uuid": "cc8ec3a2-9808-47b9-a49e-4f56e5b53d70",
+    "ttft_stream_ms": 770,
+    "time_to_request_ms": 166,
+    "first_content_frame_ms": 770,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-23T04:03:02.177Z",
+    "wall_seconds": 15.6,
+    "cost_usd": 0.164024
+  },
+  {
+    "duration_api_ms": 45852,
+    "stop_reason": "end_turn",
+    "session_id": "06c255ad-e4f5-445d-b420-19c12cfb7639",
+    "total_cost_usd": 0.309632,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 5458,
+      "cache_read_input_tokens": 103181,
+      "output_tokens": 4063,
+      "output_tokens_details": {
+        "thinking_tokens": 121
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5458,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 674,
+          "cache_read_input_tokens": 23407,
+          "cache_creation_input_tokens": 558,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 558
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 1332,
+        "outputTokens": 24,
+        "thinkingTokens": 0,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.0001452,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000
+      },
+      "claude-opus-5-5": {
+        "inputTokens": 18,
+        "outputTokens": 5681,
+        "thinkingTokens": 431,
+        "cacheReadInputTokens": 131574,
+        "cacheCreationInputTokens": 21185,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 21185,
+        "webSearchRequests": 0,
+        "costUSD": 0.3094868,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 6,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "**연재 작품 추천 TOP 100** 페이지를 만들었어요. 검사에서 걸린 규칙 위반은 없어요.\n\n**구성**\n- **순위 영역**: 추천 수 기준이고 12/20 순위로 고정돼요. 1위는 크게 보여 주고, 2~10위는 3열 그리드, 11~100위는 접힌 목록이에요.\n- **이벤트 영역**: 참여 기간(11/23~12/20)과 당첨자 발표(12/29)를 안내해요. 그 아래 경품 카드 두 장과 '작품 추천하러 가기' 버튼이 있어요.\n  - 케이크 쿠폰 5명: 5개 이상 추천\n  - 커피 쿠폰 15명: 1개 이상 추천\n- **유의사항**: 발표일 안내, 쿠폰별 1/31까지 발송, 순위 고정 기준일, 부정 참여 시 당첨 취소를 넣었어요.\n\n**실제 순위 데이터**\n- 100개 작품을 모두 불러왔고, 데이터 검사에서 문제는 없었어요.\n- 지금 미리보기에는 오늘(12/13) 순위가 들어가 있어요. 1위는 『늦은 숲의 끝에서』(강이안)예요.\n- 순위를 12/20 기준으로 고정하기로 하셨으니, 그 뒤에 보이는 순위는 지금과 다를 수 있어요.\n\n**확인해 주세요**\n- 상단 대표 이미지는 임시 이미지예요. 쓰실 이미지를 주시면 바꿔 넣을게요.\n\n미리보기: examples/.sessions/5f785d209313/preview.html",
+    "ttft_ms": 1554,
+    "type": "result",
+    "duration_ms": 32218,
+    "uuid": "fe3347af-2572-4254-85ce-4c6f7fd4b063",
+    "ttft_stream_ms": 1040,
+    "time_to_request_ms": 213,
+    "first_content_frame_ms": 1040,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-23T04:03:02.177Z",
+    "wall_seconds": 33.8,
+    "cost_usd": 0.145608
+  }
+]
