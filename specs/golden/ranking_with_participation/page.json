@@ -1,0 +1,56 @@
+{
+  "event_type": "ranking_with_participation",
+  "title": "올해 가장 많이 완독한 에세이 TOP 20",
+  "hero": {
+    "title": "올해 가장 많이 완독한 에세이",
+    "eyebrow": "완독 결산",
+    "subtitle": "{{book_query.freeze_date}} 기준 TOP 20",
+    "image": "hero/placeholder.png"
+  },
+  "sections": [
+    {
+      "role": "ranking",
+      "background": "surface",
+      "heading": {"title": "완독 TOP 20", "align": "center"},
+      "blocks": [
+        {"type": "rank_feature", "rank": 1, "emphasis": "strong", "blurb": "올해 가장 많은 독자가 끝까지 읽은 에세이예요."},
+        {"type": "rank_grid", "first_rank": 2, "last_rank": 20, "columns": 3}
+      ]
+    },
+    {
+      "role": "event",
+      "background": "section_beige",
+      "heading": {"eyebrow": "이벤트", "title": "완독 인증하고 이용권 받아 가세요", "align": "center"},
+      "blocks": [
+        {
+          "type": "info_list",
+          "items": [
+            {"label": "참여 기간", "value": {"$brief": "period"}},
+            {"label": "당첨자 발표", "value": {"$brief": "announce_date"}}
+          ]
+        },
+        {"type": "prize_card", "prize": {"$brief": "prizes[0]"}},
+        {"type": "button", "label": "인증 댓글 남기기", "action": "join_event", "variant": "solid"}
+      ]
+    },
+    {
+      "role": "notice",
+      "background": "surface_subtle",
+      "blocks": [
+        {
+          "type": "notice",
+          "groups": [
+            {
+              "title": "유의사항",
+              "lines": [
+                "당첨자는 {{announce_date}}에 개별 안내합니다.",
+                "{{prizes[0].name}}은 당첨 안내 후 순차 지급합니다.",
+                "부정 참여가 확인되면 당첨이 취소될 수 있습니다."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "event_type": "ranking_with_participation",
+  "title": "올해 가장 많이 완독한 에세이 TOP 20",
+  "book_query": {
+    "source": "most_read",
+    "limit": 20,
+    "metric": "completions",
+    "genre": "에세이",
+    "year": 2026,
+    "freeze": "at_date",
+    "freeze_date": "2026-12-14"
+  },
+  "period": {"start": "2026-12-01", "end": "2026-12-14"},
+  "announce_date": "2026-12-18",
+  "prizes": [{"name": "북클럽 1개월 이용권", "winners": 10, "condition": "완독 인증 댓글"}],
+  "evidence": {
+    "book_query.limit": {"turn": 0, "quote": "TOP 20"},
+    "book_query.metric": {"turn": 0, "quote": "완독 많이 된"},
+    "book_query.genre": {"turn": 0, "quote": "에세이"},
+    "book_query.year": {"turn": 0, "quote": "올해"},
+    "book_query.freeze": {"turn": 0, "quote": "순위는 12/14 기준으로 고정"},
+    "book_query.freeze_date": {"turn": 0, "quote": "12/14 기준"},
+    "period": {"turn": 0, "quote": "참여 12/1~12/14"},
+    "announce_date": {"turn": 0, "quote": "발표 12/18"},
+    "prizes[0].name": {"turn": 0, "quote": "북클럽 1개월 이용권"},
+    "prizes[0].winners": {"turn": 0, "quote": "이용권 10명"},
+    "prizes[0].condition": {"turn": 0, "quote": "완독 인증 댓글"}
+  }
+}
