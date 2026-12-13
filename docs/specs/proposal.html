@@ -15,6 +15,7 @@ blockquote ul{margin:0;padding-left:30px}blockquote>ul{list-style:none;padding-l
 table{border-collapse:collapse;width:100%;margin:6px 0 8px;font-size:9pt}
 th,td{border:1px solid var(--line);padding:3px 6px;vertical-align:top;text-align:left}
 th{background:var(--soft)}
+a{color:inherit}
 code{font-family:ui-monospace,Menlo,monospace;font-size:9pt;background:var(--soft);padding:0 3px;border-radius:3px}
 .c{background:var(--warnbg);color:var(--warn);font-weight:700;padding:0 3px;border-radius:3px;font-size:8.5pt}
 .mermaid{margin:8px 0;text-align:center}
@@ -38,7 +39,7 @@ hr{border:0;border-top:1px dashed var(--line);margin:20px 0}
 </style></head>
 <body><main>
 <h1>이벤트 페이지 디자인 파일 생성을 규칙으로 검증하는 AI 에이전트 도구 제안</h1>
-<blockquote><ul><li><b>제안:</b> 디자인 규칙을 코드로 옮기고, 요청이나 시안을 그 규칙에 맞고 FE와 합의된 어휘의 디자인 파일로 바꾸는 AI 에이전트 도구<ul><li><b>AS-IS:</b> 마케터가 슬랙 몇 줄로 요청 → 디자이너가 해석해 시안 제작 → FE 개발자가 시안을 다시 해석해 구현</li><li><b>TO-BE:</b> 마케터가 개인 에이전트에 요청 → 에이전트가 규칙 검사를 통과한 디자인 파일 생성 → 마케터가 승인 후 FE에 전달</li></ul></li><li><b>제공 방식:</b> 요청자가 이미 쓰는 에이전트에 검증용 MCP 서버와 생성 플레이북을 붙여 시작하고, 쌓인 추적 로그를 바탕으로 스킬이나 전용 에이전트로 고도화</li><li><b>실증:</b> 핵심 구성 요소를 한 이벤트 유형의 PoC로 구현해 가상 요청 5종으로 시연하고, 호출 107건을 다시 돌려 모든 판정 일치 확인. 초안 한 페이지 49~62초, 0.30~0.34달러(Claude Opus 5.5, API 단가 기준). 시연 범위와 결과는 함께 제출한 데모 코드에 정리</li></ul></blockquote>
+<blockquote><ul><li><b>제안:</b> 디자인 규칙을 코드로 옮기고, 요청이나 시안을 그 규칙에 맞고 FE와 합의된 어휘의 디자인 파일로 바꾸는 AI 에이전트 도구<ul><li><b>AS-IS:</b> 마케터가 슬랙 몇 줄로 요청 → 디자이너가 해석해 시안 제작 → FE 개발자가 시안을 다시 해석해 구현</li><li><b>TO-BE:</b> 마케터가 개인 에이전트에 요청 → 에이전트가 규칙 검사를 통과한 디자인 파일 생성 → 마케터가 승인 후 FE에 전달</li></ul></li><li><b>제공 방식:</b> 요청자가 이미 쓰는 에이전트에 검증용 MCP 서버와 생성 플레이북을 붙여 시작하고, 쌓인 추적 로그를 바탕으로 스킬이나 전용 에이전트로 고도화</li><li><b>실증:</b> 핵심 구성 요소를 한 이벤트 유형의 PoC로 구현해 가상 요청 5종으로 시연하고, 호출 107건을 다시 돌려 모든 판정 일치 확인. 초안 한 페이지 49~62초, 0.30~0.34달러(Claude Opus 5.5, API 단가 기준). 시연 범위와 결과는 데모 코드에 정리: <a href="https://github.com/Leo-Moooon/structured-design-harness">github.com/Leo-Moooon/structured-design-harness</a></li></ul></blockquote>
 <h2>1. 문제와 목표</h2>
 <p><b>문제 상황.</b> 연말 결산, 참여형 이벤트처럼 템플릿화할 수 있는 반복 요청이 많은데도 결과물이 나오기까지 두 구간이 사람의 해석에 의존</p>
 <ul><li>기획→시안 구간: 당첨자 발표일, 경품 수량 같은 필수 정보가 자주 빠져 메시지가 여러 번 오감. "경품이 있으면 참여 안내와 유의사항", "1위는 크게, 나머지는 그리드" 같은 조합 규칙이 문서로 없어 모든 요청이 디자이너를 거치고 결과가 일정하지 않을 위험이 있음</li><li>시안→개발 구간: FE 작업 대부분이 이미 있는 컴포넌트의 재조립. 시안이 디자인 시스템 컴포넌트와 연결되지 않아 옮긴 코드를 우리 컴포넌트에 다시 맞춰야 함</li></ul>
