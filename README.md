@@ -9,6 +9,44 @@
 - 제공 방식: 요청자의 에이전트가 MCP 도구로 호출. 하네스는 LLM을 부르지 않음
 - 작업 규약: [AGENTS.md](AGENTS.md)
 
+## 문서
+
+제출 문서는 두 가지입니다.
+
+| 문서 | 다루는 것 |
+|---|---|
+| [제안서](docs/specs/proposal.md) | 문제, 핵심 결정, 기술 설계와 서비스 제공 방식, 판단과 트레이드오프. 다른 문서 없이 읽히도록 작성했고, PoC의 범위와 결과만 이 레포로 넘김 |
+| [PoC 보고서](docs/specs/evaluation.md) | PoC 범위와 MVP 설계의 차이, 시연 요청, 시연 지표와 결과, 시간과 비용, 발견한 한계, 메시지 기록 훅 확인, 재현과 디버깅 |
+
+두 문서는 처음 읽는 분을 위해 몇몇 용어를 코드와 다르게 씁니다. 코드의 용어와는 이렇게 대응합니다.
+
+| 제안서 | 코드 |
+|---|---|
+| 페이지 명세 | 디자인 파일(`EventPage`) |
+| 요청서 | 브리프(`Brief`) |
+| 필드 | 칸 |
+| 재질문 | 되묻기 |
+| 메시지 기록 훅 | 요청자 창구(`requester` 행위자)의 하나. 시연 실행 스크립트와 승인 CLI도 요청자 창구 |
+
+## 제안서의 구성 요소가 코드에서 어디 있나
+
+스키마, 규칙 ID, 도구 목록처럼 코드로 정해진 것은 코드가 원본입니다.
+
+| 구성 요소 | 코드 | 테스트 |
+|---|---|---|
+| 토큰, 컴포넌트, 디자인 파일 스키마 | `src/domain/model/token.py`, `component.py`, `page.py` | `tests/docs/test_design_doc_examples.py`(제안서 예시가 스키마로 읽히는지) |
+| 유형별 스펙, 정답 예시 | `specs/ranking_with_participation.json`, `specs/golden/` | `tests/specs/test_golden_examples.py` |
+| 동작과 데이터 소스 카탈로그 | `src/domain/model/catalog.py`, `src/domain/service/catalog_check.py` | `tests/domain/service/test_catalog_check.py` |
+| 도서 데이터 조회 | `data/books.sql`, `src/infrastructure/sqlite_books.py` | `tests/infrastructure/test_sqlite_books.py` |
+| 근거 기반 요청서 | `src/domain/model/brief.py`, `src/domain/service/brief_check.py`, `normalize.py` | `test_brief_check.py`, `test_normalize.py` |
+| 사실 검사(요청서 참조, 문구 속 날짜와 수) | `src/domain/service/fact_check.py`, `claims.py` | `test_fact_check.py` |
+| 검증 층과 위반 형식 | `src/domain/service/validator.py`, `src/domain/model/violation.py` | `test_spec_check.py`, `test_invariant.py` |
+| 범위 지정 패치와 전체 거부 | `src/domain/service/patch.py`, `src/application/usecases/harness.py`(`_patch`) | `test_patch.py`, `tests/application/test_harness.py` |
+| 행위자와 입구(턴과 승인은 요청자 창구만) | `src/api/http/app.py`, `src/api/mcp/server.py` | `tests/api/` |
+| 메시지 기록 훅 샘플 | `tools/hooks/record_message.py` | `tests/api/test_record_message_hook.py` |
+| 추적 로그, 체크포인트, 재실행 | `src/application/usecases/harness.py`(`_trace`), `replay.py`, `tools/replay_session.py` | `tests/application/test_replay.py` |
+| 미리보기(기준 화면) | `src/infrastructure/html_renderer.py` | `tests/infrastructure/test_html_renderer.py` |
+
 ## 구조
 
 ```
