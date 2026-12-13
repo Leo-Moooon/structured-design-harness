@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "SDH_API_URL=http://127.0.0.1:8765 python3 <레포>/tools/hooks/record_message.py"
+          }
+        ]
+      }
+    ]
+  }
+}

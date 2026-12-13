@@ -1,0 +1,73 @@
+{
+  "announce_date": "2027-01-09",
+  "book_query": {
+    "freeze": "at_date",
+    "freeze_date": "2026-12-31",
+    "genre": "소설",
+    "limit": 10,
+    "metric": "completions",
+    "source": "most_read",
+    "year": 2026
+  },
+  "event_type": "ranking_with_participation",
+  "evidence": {
+    "announce_date": {
+      "quote": "당첨자 발표는 1/9",
+      "turn": 1
+    },
+    "book_query.freeze": {
+      "quote": "순위는 12/31 기준으로 고정",
+      "turn": 1
+    },
+    "book_query.freeze_date": {
+      "quote": "12/31 기준",
+      "turn": 1
+    },
+    "book_query.genre": {
+      "quote": "소설",
+      "turn": 0
+    },
+    "book_query.limit": {
+      "quote": "TOP 10",
+      "turn": 0
+    },
+    "book_query.metric": {
+      "quote": "완독 수 기준",
+      "turn": 1
+    },
+    "book_query.year": {
+      "quote": "올해",
+      "turn": 0
+    },
+    "period": {
+      "quote": "기간은 12/15~12/31",
+      "turn": 0
+    },
+    "prizes[0].condition": {
+      "quote": "댓글 남기면",
+      "turn": 0
+    },
+    "prizes[0].name": {
+      "quote": "커피 쿠폰",
+      "turn": 0
+    },
+    "prizes[0].winners": {
+      "quote": "커피 쿠폰 30명",
+      "turn": 0
+    }
+  },
+  "inferred": [],
+  "period": {
+    "end": "2026-12-31",
+    "start": "2026-12-15"
+  },
+  "prizes": [
+    {
+      "condition": "댓글",
+      "name": "커피 쿠폰",
+      "winners": 30
+    }
+  ],
+  "ship_date": null,
+  "title": "올해 가장 많이 완독한 소설 TOP 10"
+}
