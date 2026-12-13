@@ -58,3 +58,19 @@ poetry run sdh approve <세션 ID>                        # 요청자 창구를 
 poetry run sdh trace <세션 ID> --summary                # 추적 로그 요약(HTTP API 경유)
 poetry run sdh replay <세션 ID 또는 세션 폴더>             # 이의 처리용 재실행. 판정이 재현되는지 확인(세션 폴더는 읽기만 함)
 ```
+
+## 시연
+
+시연은 아래 명령으로 다시 돌릴 수 있습니다.
+
+- 에이전트: `claude -p` 독립 세션. 내장 도구를 끄고 이 하네스의 MCP 도구만 허용해, 하네스를 거치지 않고는 아무것도 만들 수 없게 함
+- 요청자 창구: 실행 스크립트가 대본의 요청자 메시지를 HTTP API에 턴으로 남기고, 에이전트에는 `[세션 ID, 턴 번호]`를 붙여 전달
+
+```bash
+poetry run python tools/run_demo.py s1 --runs 5          # 요청 3을 5번 생성
+poetry run python tools/run_demo.py s2                   # 요청 1: 발표일을 지어내지 않고 되묻는지
+poetry run python tools/run_demo.py s3s4 --base examples/s1_request3/run1   # 요청 6(국소 수정), 요청 7(거절)
+poetry run python tools/run_demo.py all --runs 5         # 위 셋을 차례로
+poetry run python tools/summarize_demo.py                # examples/summary.md
+poetry run python tools/replay_session.py examples/*/run*   # 추적 로그를 다시 돌려 판정이 같은지 확인. 기록 뒤 규칙이 바뀌었으면 그 사실과 함께 판정만 비교
+```
