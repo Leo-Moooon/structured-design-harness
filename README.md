@@ -11,7 +11,7 @@
 
 ## 문서
 
-제출 문서는 두 가지입니다.
+문서는 두 가지입니다.
 
 | 문서 | 다루는 것 |
 |---|---|
@@ -32,20 +32,42 @@
 
 스키마, 규칙 ID, 도구 목록처럼 코드로 정해진 것은 코드가 원본입니다.
 
-| 구성 요소 | 코드 | 테스트 |
-|---|---|---|
-| 토큰, 컴포넌트, 디자인 파일 스키마 | `src/domain/model/token.py`, `component.py`, `page.py` | `tests/docs/test_design_doc_examples.py`(제안서 예시가 스키마로 읽히는지) |
-| 유형별 스펙, 정답 예시 | `specs/ranking_with_participation.json`, `specs/golden/` | `tests/specs/test_golden_examples.py` |
-| 동작과 데이터 소스 카탈로그 | `src/domain/model/catalog.py`, `src/domain/service/catalog_check.py` | `tests/domain/service/test_catalog_check.py` |
-| 도서 데이터 조회 | `data/books.sql`, `src/infrastructure/sqlite_books.py` | `tests/infrastructure/test_sqlite_books.py` |
-| 근거 기반 요청서 | `src/domain/model/brief.py`, `src/domain/service/brief_check.py`, `normalize.py` | `test_brief_check.py`, `test_normalize.py` |
-| 사실 검사(요청서 참조, 문구 속 날짜와 수) | `src/domain/service/fact_check.py`, `claims.py` | `test_fact_check.py` |
-| 검증 층과 위반 형식 | `src/domain/service/validator.py`, `src/domain/model/violation.py` | `test_spec_check.py`, `test_invariant.py` |
-| 범위 지정 패치와 전체 거부 | `src/domain/service/patch.py`, `src/application/usecases/harness.py`(`_patch`) | `test_patch.py`, `tests/application/test_harness.py` |
-| 행위자와 입구(턴과 승인은 요청자 창구만) | `src/api/http/app.py`, `src/api/mcp/server.py` | `tests/api/` |
-| 메시지 기록 훅 샘플 | `tools/hooks/record_message.py` | `tests/api/test_record_message_hook.py` |
-| 추적 로그, 체크포인트, 재실행 | `src/application/usecases/harness.py`(`_trace`), `replay.py`, `tools/replay_session.py` | `tests/application/test_replay.py` |
-| 미리보기(기준 화면) | `src/infrastructure/html_renderer.py` | `tests/infrastructure/test_html_renderer.py` |
+- **토큰, 컴포넌트, 디자인 파일 스키마**
+  - 코드: `src/domain/model/token.py`, `component.py`, `page.py`
+  - 테스트: `tests/docs/test_design_doc_examples.py`(제안서 예시가 스키마로 읽히는지)
+- **유형별 스펙, 정답 예시**
+  - 코드: `specs/ranking_with_participation.json`, `specs/golden/`
+  - 테스트: `tests/specs/test_golden_examples.py`
+- **동작과 데이터 소스 카탈로그**
+  - 코드: `src/domain/model/catalog.py`, `src/domain/service/catalog_check.py`
+  - 테스트: `tests/domain/service/test_catalog_check.py`
+- **도서 데이터 조회**
+  - 코드: `data/books.sql`, `src/infrastructure/sqlite_books.py`
+  - 테스트: `tests/infrastructure/test_sqlite_books.py`
+- **근거 기반 요청서**
+  - 코드: `src/domain/model/brief.py`, `src/domain/service/brief_check.py`, `normalize.py`
+  - 테스트: `test_brief_check.py`, `test_normalize.py`
+- **사실 검사(요청서 참조, 문구 속 날짜와 수)**
+  - 코드: `src/domain/service/fact_check.py`, `claims.py`
+  - 테스트: `test_fact_check.py`
+- **검증 층과 위반 형식**
+  - 코드: `src/domain/service/validator.py`, `src/domain/model/violation.py`
+  - 테스트: `test_spec_check.py`, `test_invariant.py`
+- **범위 지정 패치와 전체 거부**
+  - 코드: `src/domain/service/patch.py`, `src/application/usecases/harness.py`(`_patch`)
+  - 테스트: `test_patch.py`, `tests/application/test_harness.py`
+- **행위자와 입구(턴과 승인은 요청자 창구만)**
+  - 코드: `src/api/http/app.py`, `src/api/mcp/server.py`
+  - 테스트: `tests/api/`
+- **메시지 기록 훅 샘플**
+  - 코드: `tools/hooks/record_message.py`
+  - 테스트: `tests/api/test_record_message_hook.py`
+- **추적 로그, 체크포인트, 재실행**
+  - 코드: `src/application/usecases/harness.py`(`_trace`), `replay.py`, `sdh replay`(`src/__main__.py`, `src/api/wiring.py`)
+  - 테스트: `tests/application/test_replay.py`, `tests/api/test_cli.py`
+- **미리보기(기준 화면)**
+  - 코드: `src/infrastructure/html_renderer.py`
+  - 테스트: `tests/infrastructure/test_html_renderer.py`
 
 ## 구조
 
