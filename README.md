@@ -56,4 +56,5 @@ SDH_API_URL=http://127.0.0.1:8765 poetry run sdh mcp   # MCP 서버(stdio). 에�
 
 poetry run sdh approve <세션 ID>                        # 요청자 창구를 대신한 승인(통과한 파일만, 승인 뒤 잠김)
 poetry run sdh trace <세션 ID> --summary                # 추적 로그 요약(HTTP API 경유)
+poetry run sdh replay <세션 ID 또는 세션 폴더>             # 이의 처리용 재실행. 판정이 재현되는지 확인(세션 폴더는 읽기만 함)
 ```

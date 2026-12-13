@@ -1,6 +1,7 @@
-"""sdh 명령. 서버 실행, MCP 대리자 실행, 디자이너 검토, 추적 로그 조회.
+"""sdh 명령. 서버 실행, MCP 대리자 실행, 승인 대행, 추적 로그 조회, 재실행.
 
-검토와 조회도 HTTP API를 거친다. 세션 파일에 쓰는 것은 HTTP API 서버 하나뿐이다.
+승인과 조회는 HTTP API를 거친다. 세션 파일에 쓰는 것은 HTTP API 서버 하나뿐이다.
+재실행은 세션 폴더를 읽기만 하고, 다시 돌리는 세션은 임시 폴더에 만든다.
 """
 
 import json
@@ -15,7 +16,8 @@ import uvicorn
 
 from src.api.http.app import ACTOR_HEADER, create_app
 from src.api.mcp.server import main as run_mcp
-from src.api.wiring import DEFAULT_DATA_DIR, build_harness
+from src.api.wiring import DEFAULT_DATA_DIR, build_harness, replay_folder
+from src.application.usecases.replay import ReplayReport
 
 DEFAULT_API_URL = os.environ.get("SDH_API_URL", "http://127.0.0.1:8765")
 
@@ -102,6 +104,49 @@ def trace(session_id: str, summary: bool, api_url: str) -> None:
     click.echo(
         "위반 규칙: "
         + (", ".join(f"{k} {v}" for k, v in rules.most_common()) or "없음")
+    )
+
+
+@cmd.command()
+@click.argument("targets", nargs=-1, required=True)
+@click.pass_obj
+def replay(data_dir: Path, targets: tuple[str, ...]) -> None:
+    """추적 로그를 새 세션에 다시 돌려 판정이 재현되는지 봅니다. 세션 ID나 세션 폴더 경로를 받습니다.
+
+    이의 처리 때 운영자가 씁니다. 하나라도 재현되지 않으면 종료 코드 1로 끝납니다.
+    """
+    failed = 0
+    for target in targets:
+        folder = Path(target) if Path(target).is_dir() else data_dir / target
+        if not (folder / "trace.jsonl").is_file():
+            raise click.ClickException(f"추적 로그가 없습니다: {target}")
+        report = replay_folder(folder)
+        click.echo(f"{target}: {_describe(report)}")
+        failed += not report.reproduced
+    if failed:
+        raise click.exceptions.Exit(1)
+
+
+def _describe(report: ReplayReport) -> str:
+    calls = len(report.steps)
+    if report.identical:
+        return f"재현됐습니다. 호출 {calls}개의 판정과 상태 버전이 같습니다."
+    if report.rules_changed and report.same_verdicts:
+        changed = next(s for s in report.steps if s.same_rules is False)
+        return (
+            f"재현됐습니다. 기록 뒤 규칙 버전이 바뀌었고, 호출 {calls}개의 통과 여부와 위반은 같습니다."
+            f"\n  - 기록: {changed.recorded_rules}"
+            f"\n  - 지금: {changed.current_rules}"
+            "\n  - 상태 버전은 규칙 버전을 담고 있어 함께 달라집니다."
+        )
+    diffs = [s for s in report.steps if not s.same_output or s.same_state is False]
+    head = (
+        "기록 뒤 규칙 버전이 바뀌었고 판정도 다릅니다."
+        if report.rules_changed
+        else "판정이 다릅니다."
+    )
+    return f"재현되지 않았습니다. {head}" + "".join(
+        f"\n  - {s.index}번 {s.tool}" for s in diffs
     )
 
 
