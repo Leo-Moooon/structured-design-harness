@@ -6,11 +6,11 @@
 ## 프로젝트 개요
 
 Structured Design Harness는 디자인 시스템을 **데이터**로 다룬다. 이벤트 페이지를 픽셀이 아니라
-토큰·컴포넌트로 이뤄진 구조(DSL JSON)로 정의하고, 그 구조를 검증·렌더링하는 결정론적 도구를 제공한다.
-생성은 에이전트가 맡고, 규칙은 이 하네스가 지킨다.
+토큰·컴포넌트로 이뤄진 구조(디자인 파일 JSON)로 정의하고, 그 구조를 검증·렌더링하는 결정론적 도구를 제공한다.
+요청 해석과 생성은 요청자의 에이전트가 MCP 도구로 맡고, 규칙 판정은 이 하네스가 한다. 하네스는 LLM을 부르지 않는다.
 
 * **하네스 본체**(domain·application·infrastructure)는 결정론적이고 테스트 가능해야 한다
-* CLI·MCP·자체 에이전트는 모두 같은 usecase를 부른다. 규칙을 표면(surface)마다 따로 두지 않는다
+* HTTP API·MCP·CLI는 모두 같은 usecase를 부른다. 규칙을 입구마다 따로 두지 않는다
 * 검증 결과는 **에이전트가 읽고 고칠 수 있어야 한다**: 위치(JSON 경로)·규칙 ID·고치는 방향을 함께 낸다
 
 ## 명령
@@ -30,14 +30,20 @@ Clean Architecture(DDD 계층).
 
 ```
 src/
-├── api/              # Presentation (CLI, 이후 MCP)
-├── application/      # Use Case (validate, render 등)
+├── api/              # 입구: HTTP API(FastAPI), MCP 서버(HTTP 대리자), CLI(sdh), 조립(wiring)
+├── application/      # 세션 usecase(도구 하나에 usecase 하나, 추적 로그), 재실행
 ├── domain/
-│   ├── model/        # 토큰·컴포넌트·EventPage(애그리거트 루트)
-│   └── service/      # 도메인 서비스 (불변식 검사 등)
-└── infrastructure/   # 렌더러 등 외부 표현
-specs/                # 이벤트 유형별 스펙(JSON)
+│   ├── model/        # 토큰·컴포넌트·EventPage(애그리거트 루트)·Brief·위반·카탈로그
+│   └── service/      # 검증 층(스펙·불변식·카탈로그·사실), 범위 지정 패치
+└── infrastructure/   # 파일 세션 저장소, 스펙 파일, SQLite 도서 데이터, HTML 렌더러
+specs/                # 이벤트 유형별 스펙(JSON)과 정답 예시
+data/                 # 시연용 가상 도서 데이터(SQL 텍스트)
+tools/                # 시연 실행·요약, 재실행 스크립트, 메시지 기록 훅 샘플, 문서 변환
+examples/             # 시연 회차별 기록
+docs/                 # 제출 문서(specs/)와 작업 가이드(guides/)
 ```
+
+* `src/domain` 코드와 유형별 스펙 파일의 해시가 규칙 버전이 된다. 이 둘을 바꾸면 기존 기록의 재실행 결과에 드러난다
 
 ### 주요 도메인 용어
 
@@ -48,6 +54,19 @@ specs/                # 이벤트 유형별 스펙(JSON)
 | `EventPage` | 애그리거트 루트. 페이지 전체에 걸친 불변식을 가진다 |
 | 위반(Violation) | 검증 실패 하나. `rule`·`path`·`message`·`hint`를 가진다 |
 | 스펙(Spec) | 이벤트 유형별 섹션 구성·제약 선언 |
+| 브리프(`Brief`) | 요청에서 확정한 값. 사실 값마다 요청자 원문의 근거 구간(턴 번호와 인용)을 가진다. 제출 문서에서는 "요청서" |
+| 세션 | 요청 한 건. 턴, 브리프와 디자인 파일의 버전, 추적 로그, 체크포인트를 담는다 |
+| 행위자 | 호출한 쪽(`requester`·`agent`·`designer`). 입구가 정한다. 턴과 승인은 요청자 창구만 쓴다 |
+| 추적 로그 | 도구 호출마다 한 줄(`trace.jsonl`). 입력·출력·규칙 버전·상태 버전을 남기고, 재실행의 입력이 된다 |
+
+## 가이드와 도구
+
+작업 종류에 따라 먼저 읽는다.
+
+* **규칙을 더하거나 고칠 때**: [docs/guides/rules.md](docs/guides/rules.md)
+* **이벤트 유형을 더할 때**: [docs/guides/event-types.md](docs/guides/event-types.md)
+* **판정을 재현할 때**: `poetry run sdh replay <세션 ID 또는 세션 폴더>`
+* **제출 문서를 고칠 때**: 원고는 `docs/specs/*.md`다. 고친 뒤 `python tools/md2html.py docs/specs/<문서>.md`로 HTML을 다시 만든다. PDF는 그 HTML을 브라우저에서 A4로 인쇄한다
 
 ## 코드 컨벤션
 
