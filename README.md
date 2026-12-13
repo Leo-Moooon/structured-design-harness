@@ -9,6 +9,28 @@
 - 제공 방식: 요청자의 에이전트가 MCP 도구로 호출. 하네스는 LLM을 부르지 않음
 - 작업 규약: [AGENTS.md](AGENTS.md)
 
+## 구조
+
+```
+요청자 창구(메시지 기록 훅) ─HTTP(requester)─────────────────▶ HTTP API(세션, 추적 로그) ─▶ usecase ─▶ 도메인
+요청자의 에이전트 ─MCP─▶ MCP 서버(로컬, 로직 없음) ─HTTP(agent)──▶ HTTP API
+CLI(추적 로그 조회, 승인 대행) ─HTTP(designer, requester)───────▶ HTTP API
+```
+
+- 행위자: 들어온 입구가 정함. 시연에서는 `X-SDH-Actor` 헤더가 인증을 대신함
+- 권한: 턴(요청 원문과 이후 메시지)과 승인은 요청자 창구만 씀. 에이전트는 검사, 패치, 조회만 호출
+- 승인: 검사를 통과한 디자인 파일만 승인. 승인되면 요청서와 디자인 파일이 잠김. 디자이너 검토는 세션 밖 절차
+- 동시성: 세션 파일에 쓰는 것은 HTTP API 서버 하나. 한 세션의 호출은 세션별 잠금으로 차례로 처리
+
+| 경로 | 내용 |
+|---|---|
+| `src/domain` | 요청서(근거 구간), 디자인 파일(컴포넌트, 토큰, 레이아웃 어휘, 요청서 참조), 검증기(스키마 → 스펙 → 불변식 → 카탈로그 → 사실), 범위 지정 패치 |
+| `src/application/usecases/harness.py` | 도구 하나가 usecase 하나. 조회, 입구에서 막힌 호출, 내부 오류까지 호출마다 추적 로그를 한 줄 기록 |
+| `src/infrastructure` | 파일 세션 저장소, 스펙 파일, SQLite 도서 데이터 소스, HTML 렌더러 |
+| `data/books.sql` | 시연용 가상 도서 데이터. 스키마와 데이터를 담은 SQL 텍스트 |
+| `src/api` | HTTP API(FastAPI), MCP 서버(HTTP 대리자), CLI(`sdh`) |
+| `specs/` | 이벤트 유형별 스펙과 정답 예시(가상 데이터) |
+
 ## 도서 데이터
 
 도서 목록은 에이전트가 만들지 않고, 하네스가 데이터 소스에서 조회합니다.
@@ -28,4 +50,10 @@ Python 3.13과 Poetry가 필요합니다.
 ```bash
 poetry env use python3.13 && poetry install
 poetry run poe check                       # format, lint, mypy strict, 테스트
+
+poetry run sdh serve                       # HTTP API (127.0.0.1:8765, 세션은 var/sessions)
+SDH_API_URL=http://127.0.0.1:8765 poetry run sdh mcp   # MCP 서버(stdio). 에이전트의 MCP 설정에 이 명령을 넣음
+
+poetry run sdh approve <세션 ID>                        # 요청자 창구를 대신한 승인(통과한 파일만, 승인 뒤 잠김)
+poetry run sdh trace <세션 ID> --summary                # 추적 로그 요약(HTTP API 경유)
 ```
