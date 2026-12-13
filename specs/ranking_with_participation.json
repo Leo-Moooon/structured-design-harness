@@ -1,0 +1,53 @@
+{
+  "event_type": "ranking_with_participation",
+  "version": "ranking_with_participation@1",
+  "description": "도서 순위를 보여 주고, 경품이 있는 참여 이벤트를 함께 여는 페이지",
+  "sections": [
+    {
+      "role": "ranking",
+      "requirement": "always",
+      "blocks": ["rank_feature", "rank_grid", "rank_list"],
+      "layout_note": "1위처럼 강조할 순위는 rank_feature, 이어지는 상위권은 rank_grid(2~3열), 나머지는 rank_list(layout: collapse면 접기). 순위 범위는 1위부터 목록 길이까지 빈틈과 겹침 없이 잇는다."
+    },
+    {
+      "role": "event",
+      "requirement": "if_prizes",
+      "blocks": ["info_list", "prize_card", "button"],
+      "layout_note": "참여 안내(info_list: 참여 기간, 당첨자 발표) → 경품 카드(prize_card, 경품마다 하나) → 참여 버튼 순."
+    },
+    {
+      "role": "notice",
+      "requirement": "if_prizes",
+      "blocks": ["notice"],
+      "layout_note": "유의사항. 경품마다 {{prizes[i].name}}를 넣은 안내 줄이 하나씩 있어야 한다."
+    },
+    {
+      "role": "banner",
+      "requirement": "optional",
+      "blocks": ["link_banner"],
+      "layout_note": "페이지 하단의 다른 페이지로 가는 배너."
+    }
+  ],
+  "brief_required": ["book_query", "book_query.metric", "book_query.freeze"],
+  "brief_required_if_prizes": ["period", "announce_date"],
+  "brief_required_if_freeze_at_date": ["book_query.freeze_date"],
+  "questions": {
+    "book_query": "어떤 순위를 보여 드릴까요? 대상(예: 연재 작품, 소설)과 개수를 알려 주세요.",
+    "book_query.metric": "순위 기준을 무엇으로 할까요? 완독 수, 열람 수, 추천 수 중에서 골라 주세요.",
+    "book_query.freeze": "순위를 특정 시점 값으로 고정할까요, 실시간으로 바꿀까요?",
+    "book_query.freeze_date": "순위를 어느 날짜 기준으로 고정할까요?",
+    "period": "이벤트 참여 기간을 알려 주세요.",
+    "announce_date": "당첨자 발표일을 알려 주세요."
+  },
+  "playbook": [
+    "요청자의 메시지는 요청자 창구가 세션에 턴으로 남긴다. 메시지 앞의 [세션 ID, 턴 번호]를 확인하고, 근거의 turn에는 그 번호를 쓴다. 에이전트는 턴을 쓰지 않는다.",
+    "describe_spec으로 이 유형의 섹션 구성, 필수 칸, 정답 예시를 본다. 토큰과 컴포넌트 스키마는 describe_design_system으로 본다.",
+    "브리프를 쓴다. 사실 칸(날짜, 인원, 경품, 순위 기준과 개수, 고정 시점)마다 evidence에 {turn, quote}를 넣는다. quote는 원문 구절을 고치지 않고 옮긴다. 원문에 없는 값은 비워 두고, 꼭 짐작해야 하면 inferred에 칸 이름을 넣는다. 값을 지어내지 않는다.",
+    "validate_brief를 부른다. questions가 있으면 요청자에게 그 질문을 하고 이번 턴을 끝낸다. 답은 새 턴으로 들어오니, 그 턴을 근거로 브리프를 고쳐 validate_brief를 다시 부른다.",
+    "브리프가 ready면 디자인 파일을 쓴다. 날짜, 인원, 경품 같은 사실은 값으로 쓰지 않고 {\"$brief\": \"칸\"} 또는 문구 안의 {{칸}}으로 참조한다. 순위 블록에는 책 제목을 쓰지 않고 순위 범위만 쓴다. 책 목록은 데이터 소스가 채운다.",
+    "validate_page를 부른다. 디자인 파일은 이때 한 번 저장되고, 그 뒤로는 apply_patch로만 고친다. 위반이 있으면 위반 경로를 범위로 잡아 그 경로만 고친다. 저장 전에는 validate_page(dry_run=true)로 원하는 만큼 검사해 본다. 같은 위반이 반복되거나 위반 수가 줄지 않으면 멈추고 남은 위반을 요청자에게 그대로 알린다.",
+    "통과하면 resolve_data와 render_preview를 부르고, 요청자에게 구성 요약과 미리보기 경로를 알린다.",
+    "수정 요청은 apply_patch로만 처리한다. 사실이 바뀌는 요청은 브리프 연산(값과 evidence)을 먼저 넣는다. scope는 패치 전 문서의 위치로, 연산 단위로 좁게 잡는다(예: page:/sections/1/blocks/-, brief:/prizes/-, brief:/evidence, page:/title). 거부되면 아무것도 바뀌지 않으니, 위반이 가리킨 경로의 연산을 더해 전체 연산을 다시 보낸다.",
+    "규칙과 충돌하는 요청(토큰에 없는 색, 경품 페이지의 유의사항 삭제 등)은 고치려 하지 말고, 위반의 hint에 있는 대안을 요청자에게 제안한다."
+  ]
+}
